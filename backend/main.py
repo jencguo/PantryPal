@@ -14,9 +14,16 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Pantry Tracker API")
 
+ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "https://pantrypal-nine-pi.vercel.app",
+    "https://pantrypal-git-main-jencguos-projects.vercel.app",
+    "https://pantrypal-1m0mcapil-jencguos-projects.vercel.app",
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

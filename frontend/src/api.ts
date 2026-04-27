@@ -1,6 +1,6 @@
 import type { Item } from "./types";
 
-const BASE = "http://localhost:8000";
+const BASE = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
 export async function uploadReceipt(file: File): Promise<Item[]> {
   const form = new FormData();
